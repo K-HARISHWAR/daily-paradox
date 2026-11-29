@@ -43,15 +43,15 @@ Players observe the arithmetic equation log, deduce the altered behavior through
 - **Backend:** Node.js v22/24 serverless environment with Hono (`dist/server/index.cjs`)
   - Validates move sequences server-side by simulating authoritative puzzle definitions.
   - Persists player progress, daily streaks (UTC midnight aligned), and daily leaderboards via Devvit Redis.
-- **Testing:** Native Node test runner with 85+ unit tests across 34 suites covering arithmetic safety, BFS solvability, streak rules, leaderboard ranking, and API endpoints.
+- **Testing:** Native Node test runner with 126 unit tests across 51 suites covering arithmetic safety, overflow rejection, BFS solvability, streak rules, server anti-cheat verification, leaderboard tie-breaking, keyboard navigation, and API endpoints.
 
 ---
 
 ## 🚀 Development & Commands
 
-- `npm run test:unit`: Run all unit tests with Node's native runner
+- `npm run test:unit`: Run all 126 unit tests with Node's native runner
 - `npm run test:types`: Verify TypeScript compilation with `tsc --build`
-- `npx eslint src`: Run ESLint over TypeScript source files
+- `npm run lint`: Run ESLint across TypeScript source files
 - `npm run build`: Compile production client and server bundles with Vite
 - `npm run dev`: Launch live interactive playtest mode on Reddit (`devvit playtest`)
 - `npm run deploy`: Upload app version to Devvit
